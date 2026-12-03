@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dovrune Player — Privacy Policy</title>
+  <meta name="description" content="Privacy Policy for Dovrune Player Android media player.">
+  <style>
+    :root{color-scheme:dark;--bg:#03051a;--panel:#080f2b;--text:#f4f7ff;--muted:#9baed0;--line:#283b70;--accent:#11c4fa}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#071447 0,#03051a 48rem);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    main{width:min(900px,calc(100% - 32px));margin:0 auto;padding:44px 0 72px}header,section{background:rgba(18,24,42,.9);border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px 0}
+    h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.3rem 0 1rem}h2{font-size:1.18rem;margin:0 0 10px;color:#9f4ff7}p,li{color:var(--muted)}a{color:#9f4ff7;overflow-wrap:anywhere}.small{font-size:.9rem;color:#95a0b8}code{color:#bdefff;overflow-wrap:anywhere}
+  </style>
+</head>
+<body><main>
+<header>
+  <p class="small">DOVRUNE PLAYER · PRIVACY</p>
+  <h1>Privacy Policy</h1>
+  <p>Last updated: December 3, 2026</p>
+  <p>This policy applies to Dovrune Player version 1.7.56, a local audio and video player for media stored on your device.</p>
+</header>
+<section>
+  <h2>1. Developer and publisher identity</h2>
+  <p>Dovrune Player is developed and published by <strong>Mohit Kumar Bharti</strong>, an individual developer based in India, using the public developer name <strong>Dovrune Player</strong>. Dovrune Player is not a registered company or separate legal entity.</p>
+  <p>Public developer name: Dovrune Player<br>Legal publisher: Mohit Kumar Bharti<br>Country: India<br>Privacy and support contact: <a href="mailto:dovruneplayer.support@gmail.com">dovruneplayer.support@gmail.com</a>.</p>
+</section>
+<section>
+  <h2>2. Information the app accesses and stores</h2>
+  <p>When you grant Android media permissions or choose a file/folder, the app accesses media already available on your device to build your local library and play files. Depending on your choices and Android version, this may include file names, content URIs or paths, duration, file size, MIME type, embedded tags such as title, artist, album, year, genre and lyrics, embedded artwork, and video thumbnails.</p>
+  <p>The app stores app preferences and library state locally, including playlists and playlist folders, song order, favourites, ratings, playback position/history, equalizer presets and locks, themes, and other settings. It can read or write a manual backup only after you choose the file or folder through Android's picker.</p>
+  <p>This release does not create a Dovrune Player account, request Google sign-in or Drive scopes, discover or stream media from Google Drive, upload local media, or provide cloud backup, Firebase analytics or a cloud feedback inbox. The app does not operate a server-side media library or profile.</p>
+</section>
+<section>
+  <h2>3. Network connections and third-party services</h2>
+  <ul>
+    <li><strong>Tailwind CSS CDN:</strong> the web interface currently loads Tailwind CSS from <code>cdn.tailwindcss.com</code>. The CDN provider may receive ordinary connection data such as your IP address, user-agent/device information, request time and requested resource.</li>
+    <li><strong>jsmediatags:</strong> the release build includes a local copy of jsmediatags 3.9.7 for reading embedded media tags. The library is downloaded and integrity-checked during the build; it is not fetched from a CDN when the app runs.</li>
+    <li><strong>Android and Capacitor libraries:</strong> Android system APIs, Capacitor, LibVLC and Jaudiotagger are used for local device integration, playback and metadata processing. Their notices and licence information are included with the project.</li>
+    <li><strong>Your email application:</strong> when you select Contact or Feedback, the app creates an email draft addressed to the support address. You must review and send it yourself. Your email provider then processes the message under its own terms.</li>
+  </ul>
+  <p>Dovrune Player does not send your local media files, playlists, ratings or equalizer state to the Tailwind CDN. If the app's network services change, this policy and the store disclosures must be updated before the changed release.</p>
+</section>
+<section>
+  <h2>4. Storage and retention</h2>
+  <p>Playlists, favourites, ratings, equalizer settings, history and other app state are stored in app-private local storage and IndexedDB on your device. They remain until you clear the app's storage, uninstall the app, or remove the relevant data within the app.</p>
+  <p>A manual backup is a JSON file saved only to the location you select. It remains there until you delete it. Restore reads a backup file that you select and imports supported app state locally. A backup may not include the original media files themselves.</p>
+  <p>The app retains compatibility with selected local data identifiers from earlier AetherSound builds to preserve user data. These identifiers are used locally and do not authenticate with or contact Google.</p>
+</section>
+<section>
+  <h2>5. Google access from earlier versions</h2>
+  <p>Google Drive authentication and access are removed from this release. If you authorised an earlier AetherSound version, visit <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google Account connections</a>, find AetherSound if listed, and remove its access.</p>
+  <p>Clearing Dovrune Player's app storage removes any legacy local account identifier, but also removes local playlists, ratings, favourites, presets and preferences unless you first export a backup.</p>
+</section>
+<section>
+  <h2>6. Deletion and privacy requests</h2>
+  <p>To erase app-private data from your device, use Android Settings → Apps → Dovrune Player → Storage → Clear storage, or uninstall the app. This does not delete original audio/video files or JSON backup files saved to shared folders; remove those separately with your file manager.</p>
+  <p>For a privacy question or a request concerning an email/contact record that you sent to the developer, write to <a href="mailto:dovruneplayer.support@gmail.com?subject=Dovrune%20Player%20Privacy%20Request">dovruneplayer.support@gmail.com</a> with the subject “Dovrune Player Privacy Request”. Do not send passwords, payment credentials or sensitive account information. This release has no Dovrune Player cloud account or server-side media library to delete.</p>
+</section>
+<section>
+  <h2>7. Security, children and policy changes</h2>
+  <p>Keep your Android device and exported backup files secure. No storage or transmission method can be guaranteed completely secure. Dovrune Player is a general-purpose media player and is not designed to collect children's personal information. If app features or data practices change, this policy will be updated for the affected release.</p>
+</section>
+<section>
+  <h2>8. Contact</h2>
+  <p>For support, privacy questions or copyright notices, contact <a href="mailto:dovruneplayer.support@gmail.com">dovruneplayer.support@gmail.com</a>.</p>
+  <p class="small"><a href="./terms.html">Terms of Service</a> · Dovrune Player v1.7.56</p>
+</section>
+</main></body></html>

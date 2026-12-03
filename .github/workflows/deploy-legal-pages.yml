@@ -1,0 +1,103 @@
+name: Deploy Dovrune Player legal pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'scripts/enable-github-pages.py'
+      - '.github/workflows/deploy-legal-pages.yml'
+      - 'LEGAL-PAGES-FIRST-SETUP-FIX-v1.7.59.md'
+      - 'TERMUX-GUIDE-v1.7.59.md'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Verify legal page files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s public/index.html
+          test -s public/privacy.html
+          test -s public/terms.html
+          test -f public/.nojekyll
+          echo "Legal landing page, Privacy Policy, Terms of Service, and .nojekyll are present."
+
+      # A GITHUB_TOKEN can deploy an existing Pages site, but cannot create the
+      # first site. The owner can enable Pages in Settings or add the optional
+      # PAGES_ADMIN_TOKEN for a one-time automated bootstrap.
+      - name: Check first-time GitHub Pages setup
+        id: pages_setup
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGES_ADMIN_TOKEN: ${{ secrets.PAGES_ADMIN_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${PAGES_ADMIN_TOKEN:-}" ]]; then
+            echo "admin_token=true" >> "$GITHUB_OUTPUT"
+            echo "Optional Pages administration token found; the next step will create or enable Pages if needed."
+            exit 0
+          fi
+
+          response_file="$(mktemp)"
+          trap 'rm -f "$response_file"' EXIT
+          status="$(curl --silent --show-error --output "$response_file" --write-out '%{http_code}' \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer ${GITHUB_TOKEN}" \
+            --header "X-GitHub-Api-Version: 2026-03-10" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages")"
+
+          if [[ "$status" == "200" ]]; then
+            echo "admin_token=false" >> "$GITHUB_OUTPUT"
+            echo "existing_site=true" >> "$GITHUB_OUTPUT"
+            echo "GitHub Pages site exists. Continuing with normal deployment."
+          elif [[ "$status" == "404" ]]; then
+            echo "::error title=GitHub Pages is not enabled::The repository has no GitHub Pages site yet. Enable Settings > Pages > Build and deployment > Source > GitHub Actions, or run python scripts/enable-github-pages.py from Termux using a repository-scoped admin token, then rerun this workflow."
+            echo "This 404 occurs before upload/deployment; changing HTML files or retrying this run cannot create the Pages site."
+            echo "If the repository is private on GitHub Free, Pages is not available until the repository is public or the plan supports Pages for private repositories."
+            exit 1
+          else
+            echo "::error title=Could not check GitHub Pages::GitHub Pages API returned HTTP ${status}. Check the repository token permissions and Pages availability."
+            cat "$response_file"
+            exit 1
+          fi
+
+      - name: Create or enable GitHub Pages with administration token
+        if: steps.pages_setup.outputs.admin_token == 'true'
+        uses: actions/configure-pages@v5
+        with:
+          token: ${{ secrets.PAGES_ADMIN_TOKEN }}
+          enablement: true
+
+      - name: Configure existing GitHub Pages site
+        if: steps.pages_setup.outputs.existing_site == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload legal pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
